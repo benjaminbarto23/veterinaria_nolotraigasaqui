@@ -34,12 +34,15 @@ private String tipodepelaje;
 private String tipodecomida;
 private String rutdeldueno;
 
+    public Mascotas() {
+    }
+
     public Mascotas(int id, int precio,
                     String nombre, String especie,
-                 String raza, int edad,
-                 String genero, String nombredueno,String telefonodueno,int peso,
-                    String estado,String tipo,String tamano,String niveldeactividad,
-                    String tipodepelaje,String tipodecomida,String rutdeldueno) {
+                    String raza, int edad,
+                    String genero, String nombredueno, String telefonodueno, int peso,
+                    String estado, String tipo, String tamano, String niveldeactividad,
+                    String tipodepelaje, String tipodecomida, String rutdeldueno) {
 
         this.id = id;
         this.nombre = nombre;

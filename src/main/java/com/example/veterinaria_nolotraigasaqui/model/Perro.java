@@ -1,4 +1,4 @@
 package com.example.veterinaria_nolotraigasaqui.model;
 
-public class Perro {
+public class Perro extends Mascotas {
 }
