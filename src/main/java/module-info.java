@@ -4,6 +4,7 @@ module com.example.veterinaria_nolotraigasaqui {
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
+    requires java.sql;
 
     opens com.example.veterinaria_nolotraigasaqui to javafx.fxml;
     exports com.example.veterinaria_nolotraigasaqui;
