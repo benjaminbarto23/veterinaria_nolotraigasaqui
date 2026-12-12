@@ -4,4 +4,7 @@ public class Gato extends Mascotas{
 String nombre,genero;
 int edad,id,peso;
 
+    public Gato(String nombre) {
+        this.nombre = nombre;
+    }
 }
