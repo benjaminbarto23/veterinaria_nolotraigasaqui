@@ -1,7 +1,7 @@
 package com.example.veterinaria_nolotraigasaqui;
 import com.example.veterinaria_nolotraigasaqui.DatabaseConnection.DatabaseConnection;
 import com.example.veterinaria_nolotraigasaqui.model.Mascotas;
-import com.example.veterinaria_nolotraigasaqui.model.Usuario; // Asegúrate de tener esta clase
+import com.example.veterinaria_nolotraigasaqui.model.Usuario;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
