@@ -1,9 +1,10 @@
 package com.example.veterinaria_nolotraigasaqui.model;
 
-public class Pajaro extends Mascotas {
+public final class Pajaro extends Mascotas {
     String tipo_pajaro;
 
     public Pajaro(String tipo_pajaro) {
+        super(id, precio, nombre, especie, raza, edad, genero, nombredueno, telefonodueno, peso, estado, tipo, tamano, niveldeactividad, tipodepelaje, tipodecomida, rutdeldueno);
         this.tipo_pajaro = tipo_pajaro;
     }
 

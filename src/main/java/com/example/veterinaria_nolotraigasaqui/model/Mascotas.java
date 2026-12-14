@@ -5,44 +5,33 @@ package com.example.veterinaria_nolotraigasaqui.model;
 // Raza
 // Edad
 // Género
-// Nombre del dueño
-// Teléfono del dueño
 // Peso
 // Estado
 // Tipo
-// Tamaño
-// Nivel de actividad
-// Estilo de vida
-// Tipo de pelaje
-// Tipo de comida
 // RUT del dueño
-public class Mascotas {
-private int id;
-private String nombre;
-private String especie;
-private String raza;
-private int edad;
-private String genero;
-private String nombredueno;
-private String telefonodueno;
-private int peso;
-private String estado;
-private String tipo;
-private String tamano;
-private String niveldeactividad;
-private String tipodepelaje;
-private String tipodecomida;
-private String rutdeldueno;
+// Precio
 
-    public Mascotas() {
-    }
 
-    public Mascotas(int id, int precio,
-                    String nombre, String especie,
-                    String raza, int edad,
-                    String genero, String nombredueno, String telefonodueno, int peso,
-                    String estado, String tipo, String tamano, String niveldeactividad,
-                    String tipodepelaje, String tipodecomida, String rutdeldueno) {
+public abstract class Mascotas {
+
+    // Atributos comunes de todas las mascotas
+    private int id;
+    private String nombre;
+    private String especie;
+    private String raza;
+    private int edad;
+    private String genero;
+    private int peso;
+    private String estado;
+    private String tipo;
+    private String rutdeldueno;
+    private int precio;
+
+    // Constructor
+    public Mascotas(int id, String nombre, String especie,
+                    String raza, int edad, String genero,
+                    int peso, String estado, String tipo,
+                    String rutdeldueno, int precio) {
 
         this.id = id;
         this.nombre = nombre;
@@ -50,18 +39,14 @@ private String rutdeldueno;
         this.raza = raza;
         this.edad = edad;
         this.genero = genero;
-        this.nombredueno = nombredueno;
-        this.telefonodueno = telefonodueno;
         this.peso = peso;
         this.estado = estado;
         this.tipo = tipo;
-        this.tamano = tamano;
-        this.niveldeactividad = niveldeactividad;
-        this.tipodepelaje = tipodepelaje;
-        this.tipodecomida = tipodecomida;
         this.rutdeldueno = rutdeldueno;
+        this.precio = precio;
     }
-// Getters y setters
+
+    // Getters y setters
 
     public int getId() {return id;}
     public void setId(int id) {this.id = id;}
@@ -81,33 +66,19 @@ private String rutdeldueno;
     public String getGenero() {return genero;}
     public void setGenero(String genero) {this.genero = genero;}
 
-    public String getNombredueno() {return nombredueno;}
-    public void setNombredueno(String nombredueno) {this.nombredueno = nombredueno;}
-
-    public String getTelefonodueno() {return telefonodueno;}
-    public void setTelefonodueno(String telefonodueno) {this.telefonodueno = telefonodueno;}
-
     public int getPeso() {return peso;}
     public void setPeso(int peso) {this.peso = peso;}
 
-    public String getEstado() {return estado;}
+    public String getEstado() {return  estado;}
     public void setEstado(String estado) {this.estado = estado;}
 
     public String getTipo() {return tipo;}
     public void setTipo(String tipo) {this.tipo = tipo;}
 
-    public String getTamano() {return tamano;}
-    public void setTamano(String tamano) {this.tamano = tamano;}
-
-    public String getNiveldeactividad() {return niveldeactividad;}
-    public void setNiveldeactividad(String niveldeactividad) {this.niveldeactividad = niveldeactividad;}
-
-    public String getTipodepelaje() {return tipodepelaje;}
-    public void setTipodepelaje(String tipodepelaje) {this.tipodepelaje = tipodepelaje;}
-
-    public String getTipodecomida() {return tipodecomida;}
-    public void setTipodecomida(String tipodecomida) {this.tipodecomida = tipodecomida;}
-
     public String getRutdeldueno() {return rutdeldueno;}
     public void setRutdeldueno(String rutdeldueno) {this.rutdeldueno = rutdeldueno;}
+
+    public int getPrecio() {return precio;}
+    public void setPrecio(int precio) {this.precio = precio;}
 }
+

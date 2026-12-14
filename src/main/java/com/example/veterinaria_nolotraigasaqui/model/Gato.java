@@ -1,14 +1,23 @@
+
 package com.example.veterinaria_nolotraigasaqui.model;
 
-public class Gato extends Mascotas{
-String tipo_gato;
+public final class Gato extends Mascotas {
 
-    public Gato(String tipo_gato) {
-        this.tipo_gato = tipo_gato;
-    }
+    private String tipo_gato;
 
-    public Gato(int id, int precio, String nombre, String especie, String raza, int edad, String genero, String nombredueno, String telefonodueno, int peso, String estado, String tipo, String tamano, String niveldeactividad, String tipodepelaje, String tipodecomida, String rutdeldueno, String tipo_gato) {
-        super(id, precio, nombre, especie, raza, edad, genero, nombredueno, telefonodueno, peso, estado, tipo, tamano, niveldeactividad, tipodepelaje, tipodecomida, rutdeldueno);
+    public Gato(int id, int precio, String nombre, String especie,
+                String raza, int edad, String genero,
+                String nombredueno, String telefonodueno,
+                int peso, String estado, String tipo,
+                String tamano, String niveldeactividad,
+                String tipodepelaje, String tipodecomida,
+                String rutdeldueno, String tipo_gato) {
+
+        super(id, nombre, especie, raza, edad, genero,
+                nombredueno, telefonodueno, peso, estado,
+                tipo, tamano, niveldeactividad,
+                tipodepelaje, tipodecomida, rutdeldueno, precio);
+
         this.tipo_gato = tipo_gato;
     }
 
