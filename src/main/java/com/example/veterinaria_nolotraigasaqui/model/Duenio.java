@@ -40,12 +40,4 @@ public class Duenio implements Identificable{
         this.telefono = telefono;
     }
 
-    @Override
-    public String toString() {
-        return "Duenio{" +
-                "rut='" + rut + '\'' +
-                ", nombrecompleto='" + nombrecompleto + '\'' +
-                ", telefono='" + telefono + '\'' +
-                '}';
-    }
 }
