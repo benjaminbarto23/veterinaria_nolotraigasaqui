@@ -1,25 +1,37 @@
 package com.example.veterinaria_nolotraigasaqui.model;
 
-public final  class Perro extends Mascotas {
-    String tipo_perro;
+public final class Perro extends Mascotas {
 
-    public Perro(int id, int precio, String nombre, String especie, String raza, int edad, String genero, String nombredueno, String telefonodueno, int peso, String estado, String tipo, String tamano, String niveldeactividad, String tipodepelaje, String tipodecomida, String rutdeldueno, String tipo_perro) {
-        super(id, precio,nombre,especie,raza, edad, genero, nombredueno, telefonodueno, peso, estado, tipo, tamano, niveldeactividad, tipodepelaje, tipodecomida, rutdeldueno );
-        this.tipo_perro = tipo_perro;
+    private String tamano;
+    private String niveldeactividad;
+
+    public Perro(int id, String nombre, String especie,
+                 String raza, int edad, String genero,
+                 int peso, String estado, String tipo,
+                 String rutdeldueno, int precio,
+                 String tamano, String niveldeactividad) {
+
+        super(id, nombre, especie, raza, edad, genero,
+                peso, estado, tipo, rutdeldueno, precio);
+
+        this.tamano = tamano;
+        this.niveldeactividad = niveldeactividad;
     }
 
-    public String getTipo_perro() {
-        return tipo_perro;
+    public String getTamano() {
+        return tamano;
     }
 
-    public void setTipo_perro(String tipo_perro) {
-        this.tipo_perro = tipo_perro;
+    public void setTamano(String tamano) {
+        this.tamano = tamano;
     }
 
-    @Override
-    public String toString() {
-        return "Perro{" +
-                "tipo_perro='" + tipo_perro + '\'' +
-                '}';
+    public String getNiveldeactividad() {
+        return niveldeactividad;
     }
+
+    public void setNiveldeactividad(String niveldeactividad) {
+        this.niveldeactividad = niveldeactividad;
+    }
+
 }

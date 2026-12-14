@@ -1,38 +1,37 @@
-
 package com.example.veterinaria_nolotraigasaqui.model;
 
 public final class Gato extends Mascotas {
 
-    private String tipo_gato;
+    private String estilo_vida;
+    private String tipodepelaje;
 
-    public Gato(int id, int precio, String nombre, String especie,
+    public Gato(int id, String nombre, String especie,
                 String raza, int edad, String genero,
-                String nombredueno, String telefonodueno,
                 int peso, String estado, String tipo,
-                String tamano, String niveldeactividad,
-                String tipodepelaje, String tipodecomida,
-                String rutdeldueno, String tipo_gato) {
+                String rutdeldueno, int precio,
+                String estilo_vida, String tipodepelaje) {
 
         super(id, nombre, especie, raza, edad, genero,
-                nombredueno, telefonodueno, peso, estado,
-                tipo, tamano, niveldeactividad,
-                tipodepelaje, tipodecomida, rutdeldueno, precio);
+                peso, estado, tipo, rutdeldueno, precio);
 
-        this.tipo_gato = tipo_gato;
+        this.estilo_vida = estilo_vida;
+        this.tipodepelaje = tipodepelaje;
     }
 
-    public String getTipo_gato() {
-        return tipo_gato;
+    public String getEstilo_vida() {
+        return estilo_vida;
     }
 
-    public void setTipo_gato(String tipo_gato) {
-        this.tipo_gato = tipo_gato;
+    public void setEstilo_vida(String estilo_vida) {
+        this.estilo_vida = estilo_vida;
     }
 
-    @Override
-    public String toString() {
-        return "Gato{" +
-                "tipo_gato='" + tipo_gato + '\'' +
-                '}';
+    public String getTipodepelaje() {
+        return tipodepelaje;
     }
+
+    public void setTipodepelaje(String tipodepelaje) {
+        this.tipodepelaje = tipodepelaje;
+    }
+
 }
