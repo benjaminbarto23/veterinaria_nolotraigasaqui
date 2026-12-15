@@ -1,6 +1,7 @@
 
 package com.example.veterinaria_nolotraigasaqui.views;
 
+import com.example.veterinaria_nolotraigasaqui.HelloApplication;
 import com.example.veterinaria_nolotraigasaqui.controller.DatabaseConnection;
 
 
@@ -41,6 +42,9 @@ public class IngresarDuenio {
 
         Label lblMensaje = new Label();
 
+        btnVolver.setOnAction(event -> {
+            HelloApplication.mostrarMenu(stage);
+        });
 
         GridPane formulario = new GridPane();
         formulario.setHgap(10);
