@@ -1,20 +1,8 @@
 package com.example.veterinaria_nolotraigasaqui.model;
-// ID
-// Nombre
-// Especie
-// Raza
-// Edad
-// Género
-// Peso
-// Estado
-// Tipo
-// RUT del dueño
-// Precio
-
 
 public abstract class Mascotas {
 
-    // Atributos comunes de todas las mascotas
+
     private int id;
     private String nombre;
     private String especie;
@@ -27,7 +15,7 @@ public abstract class Mascotas {
     private String rutdeldueno;
     private int precio;
 
-    // Constructor
+
     public Mascotas(int id, String nombre, String especie,
                     String raza, int edad, String genero,
                     int peso, String estado, String tipo,
@@ -46,7 +34,7 @@ public abstract class Mascotas {
         this.precio = precio;
     }
 
-    // Getters y setters
+
 
     public int getId() {return id;}
     public void setId(int id) {this.id = id;}

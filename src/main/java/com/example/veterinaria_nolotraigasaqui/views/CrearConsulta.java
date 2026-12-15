@@ -21,7 +21,7 @@ public class CrearConsulta {
 
         Label titulo = new Label("Registrar Consulta");
 
-        // Datos de la consulta
+
         ComboBox<String> cbMascota = new ComboBox<>();
         cbMascota.setPromptText("Seleccionar mascota");
 
@@ -33,7 +33,7 @@ public class CrearConsulta {
         TextField txtVeterinario = new TextField();
         TextField txtPrecio = new TextField();
 
-        // Formulario
+
         GridPane formulario = new GridPane();
         formulario.setHgap(10);
         formulario.setVgap(12);
@@ -64,7 +64,7 @@ public class CrearConsulta {
         Button btnGuardar = new Button("Guardar consulta");
         Button btnVolver = new Button("Volver");
 
-        // Cargar mascotas registradas
+
         try (Connection con = DatabaseConnection.getConnection()) {
 
             String sql = "SELECT id, nombre FROM mascotas";
@@ -83,7 +83,7 @@ public class CrearConsulta {
             e.printStackTrace();
         }
 
-        // Guardar consulta
+
         btnGuardar.setOnAction(event -> {
 
             if (cbMascota.getValue() == null ||

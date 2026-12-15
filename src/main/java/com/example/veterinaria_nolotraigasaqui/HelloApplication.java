@@ -30,37 +30,37 @@ public class HelloApplication extends Application {
         Button btnVerConsultas = new Button("Ver Consultas");
         Button btnSalir = new Button("Salir");
 
-        // Ingresar dueño
+
         btnDuenos.setOnAction(event -> {
             IngresarDuenio pantalla = new IngresarDuenio();
             pantalla.pantallaDuenio(stage);
         });
 
-        // Crear paciente
+
         btnCrearPaciente.setOnAction(event -> {
             CrearPaciente pantalla = new CrearPaciente();
             pantalla.pantallaFormualario(stage);
         });
 
-        // Ver pacientes
+
         btnVerPacientes.setOnAction(event -> {
             VerPaciente pantalla = new VerPaciente();
             pantalla.pantallaFormualario(stage);
         });
 
-        // Registrar consulta
+
         btnConsultas.setOnAction(event -> {
             CrearConsulta pantalla = new CrearConsulta();
             pantalla.pantallaConsulta(stage);
         });
 
-        // Ver consultas
+
         btnVerConsultas.setOnAction(event -> {
             VerConsulta pantalla = new VerConsulta();
             pantalla.pantallaVerConsulta(stage);
         });
 
-        // Salir
+
         btnSalir.setOnAction(event -> stage.close());
 
         VBox boxPrincipal = new VBox(
@@ -84,7 +84,7 @@ public class HelloApplication extends Application {
         stage.show();
     }
 
-    // Volver al menú principal
+
     public static void mostrarMenu(Stage stage) {
         HelloApplication aplicacion = new HelloApplication();
         aplicacion.start(stage);

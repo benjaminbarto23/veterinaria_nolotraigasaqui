@@ -74,7 +74,7 @@ public class VerPaciente {
 
         Label lblMensaje = new Label();
 
-        // Consultar pacientes en MySQL
+
         String sql = "SELECT id, nombre, especie, raza, edad, genero, "
                 + "peso, estado, rut_dueno, precio FROM mascotas";
 
@@ -128,7 +128,7 @@ public class VerPaciente {
         stage.show();
     }
 
-    // Clase para mostrar los datos en la tabla
+
     public static class PacienteTabla {
 
         private int id;

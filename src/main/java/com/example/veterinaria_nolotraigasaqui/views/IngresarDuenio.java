@@ -22,10 +22,10 @@ public class IngresarDuenio {
 
     public void pantallaDuenio(Stage stage) {
 
-        // Título
+
         Label titulo = new Label("Registrar Dueño");
 
-        // Campos
+
         TextField txtRut = new TextField();
         txtRut.setPromptText("Ejemplo: 12345678-9");
 
@@ -35,13 +35,13 @@ public class IngresarDuenio {
         TextField txtTelefono = new TextField();
         txtTelefono.setPromptText("Ejemplo: 912345678");
 
-        // Botones
+
         Button btnGuardar = new Button("Guardar dueño");
         Button btnVolver = new Button("Volver");
 
         Label lblMensaje = new Label();
 
-        // Formulario
+
         GridPane formulario = new GridPane();
         formulario.setHgap(10);
         formulario.setVgap(15);
@@ -55,7 +55,7 @@ public class IngresarDuenio {
         formulario.add(new Label("Teléfono:"), 0, 2);
         formulario.add(txtTelefono, 1, 2);
 
-        // Guardar dueño
+
         btnGuardar.setOnAction(event -> {
 
             String rut = txtRut.getText().trim();
@@ -90,12 +90,12 @@ public class IngresarDuenio {
             }
         });
 
-        // Volver al menú
+
         btnVolver.setOnAction(event -> {
             stage.close();
         });
 
-        // Contenedor principal
+
         VBox boxPrincipal = new VBox(
                 20,
                 titulo,

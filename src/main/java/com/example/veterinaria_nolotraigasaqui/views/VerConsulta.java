@@ -25,14 +25,14 @@ public class VerConsulta {
 
         Label titulo = new Label("Consultas Registradas");
 
-        // Lista de consultas
+
         ObservableList<ConsultaTabla> lista =
                 FXCollections.observableArrayList();
 
-        // Tabla
+
         TableView<ConsultaTabla> tabla = new TableView<>();
 
-        // Columnas
+
         TableColumn<ConsultaTabla, Integer> colId =
                 new TableColumn<>("ID");
         colId.setCellValueFactory(
@@ -84,7 +84,7 @@ public class VerConsulta {
                 colPrecio
         );
 
-        // Consultar MySQL
+
         String sql = "SELECT * FROM consultas";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -132,7 +132,7 @@ public class VerConsulta {
         stage.show();
     }
 
-    // Clase para mostrar los datos en la tabla
+
     public static class ConsultaTabla {
 
         private int id;

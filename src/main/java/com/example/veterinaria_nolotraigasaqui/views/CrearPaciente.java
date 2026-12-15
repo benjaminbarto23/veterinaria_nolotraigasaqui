@@ -1,6 +1,7 @@
 
 package com.example.veterinaria_nolotraigasaqui.views;
 
+import com.example.veterinaria_nolotraigasaqui.HelloApplication;
 import com.example.veterinaria_nolotraigasaqui.controller.DatabaseConnection;
 
 import javafx.geometry.Insets;
@@ -21,7 +22,7 @@ public class CrearPaciente {
 
         Label titulo = new Label("Registrar Paciente");
 
-        // Datos generales
+
         TextField txtNombre = new TextField();
         TextField txtRaza = new TextField();
         TextField txtEdad = new TextField();
@@ -38,27 +39,27 @@ public class CrearPaciente {
         ComboBox<String> cbTipo = new ComboBox<>();
         cbTipo.getItems().addAll("Normal", "Urgencia");
 
-        // Datos de perros
+
         ComboBox<String> cbTamano = new ComboBox<>();
         cbTamano.getItems().addAll("Pequeño", "Mediano", "Grande");
 
         ComboBox<String> cbActividad = new ComboBox<>();
         cbActividad.getItems().addAll("Bajo", "Medio", "Alto");
 
-        // Datos de gatos
+
         ComboBox<String> cbEstiloVida = new ComboBox<>();
         cbEstiloVida.getItems().addAll("Indoor", "Outdoor");
 
         ComboBox<String> cbPelaje = new ComboBox<>();
         cbPelaje.getItems().addAll("Corto", "Medio", "Largo");
 
-        // Datos de aves
+
         TextField txtTamanoCm = new TextField();
 
         ComboBox<String> cbComida = new ComboBox<>();
         cbComida.getItems().addAll("Semillas", "Carne");
 
-        // Formulario
+
         GridPane formulario = new GridPane();
         formulario.setHgap(10);
         formulario.setVgap(10);
@@ -90,7 +91,7 @@ public class CrearPaciente {
         formulario.add(new Label("Precio:"), 0, 8);
         formulario.add(txtPrecio, 1, 8);
 
-        // Datos específicos
+
         GridPane datosEspecificos = new GridPane();
         datosEspecificos.setHgap(10);
         datosEspecificos.setVgap(10);
@@ -127,7 +128,10 @@ public class CrearPaciente {
         Button btnGuardar = new Button("Guardar");
         Button btnVolver = new Button("Volver");
 
-        // Guardar en MySQL
+        btnVolver.setOnAction(event -> {
+            HelloApplication.mostrarMenu(stage);
+        });
+
         btnGuardar.setOnAction(event -> {
 
             try {
@@ -193,7 +197,7 @@ public class CrearPaciente {
 
                 try (Connection con = DatabaseConnection.getConnection()) {
 
-                    // Comprobar dueño
+
                     PreparedStatement buscar = con.prepareStatement(
                             "SELECT rut FROM duenos WHERE rut = ?"
                     );
@@ -206,7 +210,7 @@ public class CrearPaciente {
                         return;
                     }
 
-                    // Registrar mascota
+
                     String sql = "INSERT INTO mascotas "
                             + "(nombre, especie, raza, edad, genero, peso, tipo, "
                             + "tamano, nivel_actividad, estilo_vida, tipo_pelaje, "
@@ -250,7 +254,7 @@ public class CrearPaciente {
             }
         });
 
-        btnVolver.setOnAction(event -> stage.close());
+
 
         VBox contenedor = new VBox(
                 10,
