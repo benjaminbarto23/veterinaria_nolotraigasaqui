@@ -22,7 +22,6 @@ public class CrearConsulta {
 
         Label titulo = new Label("Registrar Consulta");
 
-
         ComboBox<String> cbMascota = new ComboBox<>();
         cbMascota.setPromptText("Seleccionar mascota");
 
@@ -34,6 +33,10 @@ public class CrearConsulta {
         TextField txtVeterinario = new TextField();
         TextField txtPrecio = new TextField();
 
+        TextField txtDescuento = new TextField("0");
+
+        Label lblTotalDescuento = new Label("$0");
+        Label lblPrecioFinal = new Label("$0");
 
         GridPane formulario = new GridPane();
         formulario.setHgap(10);
@@ -60,12 +63,53 @@ public class CrearConsulta {
         formulario.add(new Label("Precio:"), 0, 6);
         formulario.add(txtPrecio, 1, 6);
 
+        formulario.add(new Label("Descuento (%):"), 0, 7);
+        formulario.add(txtDescuento, 1, 7);
+
+        formulario.add(new Label("Total descontado:"), 0, 8);
+        formulario.add(lblTotalDescuento, 1, 8);
+
+        formulario.add(new Label("Precio final:"), 0, 9);
+        formulario.add(lblPrecioFinal, 1, 9);
+
         Label lblMensaje = new Label();
+
+        // Calcular descuento y precio final automáticamente
+        Runnable calcularPrecioFinal = () -> {
+            try {
+                int precio = Integer.parseInt(txtPrecio.getText().trim());
+                int descuento = Integer.parseInt(txtDescuento.getText().trim());
+
+                if (precio < 0 || descuento < 0 || descuento > 100) {
+                    lblTotalDescuento.setText("$0");
+                    lblPrecioFinal.setText("Revisa los valores");
+                    return;
+                }
+
+                int totalDescuento = precio * descuento / 100;
+                int precioFinal = precio - totalDescuento;
+
+                lblTotalDescuento.setText("$" + totalDescuento);
+                lblPrecioFinal.setText("$" + precioFinal);
+
+            } catch (NumberFormatException e) {
+                lblTotalDescuento.setText("$0");
+                lblPrecioFinal.setText("$0");
+            }
+        };
+
+        txtPrecio.textProperty().addListener(
+                (observable, anterior, nuevo) -> calcularPrecioFinal.run()
+        );
+
+        txtDescuento.textProperty().addListener(
+                (observable, anterior, nuevo) -> calcularPrecioFinal.run()
+        );
 
         Button btnGuardar = new Button("Guardar consulta");
         Button btnVolver = new Button("Volver");
 
-
+        // Cargar mascotas registradas
         try (Connection con = DatabaseConnection.getConnection()) {
 
             String sql = "SELECT id, nombre FROM mascotas";
@@ -84,14 +128,15 @@ public class CrearConsulta {
             e.printStackTrace();
         }
 
-
+        // Guardar consulta
         btnGuardar.setOnAction(event -> {
 
             if (cbMascota.getValue() == null ||
                     dpFecha.getValue() == null ||
                     txtMotivo.getText().trim().isEmpty() ||
                     txtVeterinario.getText().trim().isEmpty() ||
-                    txtPrecio.getText().trim().isEmpty()) {
+                    txtPrecio.getText().trim().isEmpty() ||
+                    txtDescuento.getText().trim().isEmpty()) {
 
                 lblMensaje.setText("Completa los campos obligatorios.");
                 return;
@@ -103,17 +148,23 @@ public class CrearConsulta {
                         cbMascota.getValue().split(" - ")[0]
                 );
 
-                int precio = Integer.parseInt(txtPrecio.getText());
+                int precio = Integer.parseInt(txtPrecio.getText().trim());
+                int descuento = Integer.parseInt(txtDescuento.getText().trim());
 
                 if (precio < 0) {
                     lblMensaje.setText("El precio no puede ser negativo.");
                     return;
                 }
 
-                String sql = "INSERT INTO consultas "
-                        + "(id_mascota, fecha, motivo, diagnostico, "
-                        + "tratamiento, veterinario, precio) "
-                        + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                if (descuento < 0 || descuento > 100) {
+                    lblMensaje.setText("El descuento debe estar entre 0 y 100.");
+                    return;
+                }
+
+                String sql = "INSERT INTO consultas " +
+                        "(id_mascota, fecha, motivo, diagnostico, " +
+                        "tratamiento, veterinario, precio, descuento) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
                 try (Connection con = DatabaseConnection.getConnection();
                      PreparedStatement pst = con.prepareStatement(sql)) {
@@ -125,6 +176,7 @@ public class CrearConsulta {
                     pst.setString(5, txtTratamiento.getText().trim());
                     pst.setString(6, txtVeterinario.getText().trim());
                     pst.setInt(7, precio);
+                    pst.setInt(8, descuento);
 
                     pst.executeUpdate();
 
@@ -137,10 +189,12 @@ public class CrearConsulta {
                     txtTratamiento.clear();
                     txtVeterinario.clear();
                     txtPrecio.clear();
+                    txtDescuento.setText("0");
+
                 }
 
             } catch (NumberFormatException e) {
-                lblMensaje.setText("El precio debe ser un número.");
+                lblMensaje.setText("Precio y descuento deben ser números enteros.");
             } catch (SQLException e) {
                 lblMensaje.setText("Error al guardar consulta: " + e.getMessage());
                 e.printStackTrace();
@@ -165,11 +219,14 @@ public class CrearConsulta {
         ScrollPane scroll = new ScrollPane(contenedor);
         scroll.setFitToWidth(true);
 
-        Scene scene = new Scene(scroll, 500, 600);
+        Scene scene = new Scene(scroll, 500, 650);
 
         stage.setTitle("Registrar Consulta");
         stage.setScene(scene);
         stage.show();
     }
 }
+
+
+
 

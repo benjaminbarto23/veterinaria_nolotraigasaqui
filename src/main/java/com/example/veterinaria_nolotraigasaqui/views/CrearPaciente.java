@@ -3,14 +3,12 @@ package com.example.veterinaria_nolotraigasaqui.views;
 
 import com.example.veterinaria_nolotraigasaqui.HelloApplication;
 import com.example.veterinaria_nolotraigasaqui.controller.DatabaseConnection;
-
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -22,13 +20,15 @@ public class CrearPaciente {
 
         Label titulo = new Label("Registrar Paciente");
 
-
         TextField txtNombre = new TextField();
         TextField txtRaza = new TextField();
         TextField txtEdad = new TextField();
         TextField txtPeso = new TextField();
         TextField txtRutDueno = new TextField();
         TextField txtPrecio = new TextField();
+
+        txtPrecio.setEditable(false);
+        txtPrecio.setPromptText("Se calcula automáticamente");
 
         ComboBox<String> cbEspecie = new ComboBox<>();
         cbEspecie.getItems().addAll("Perro", "Gato", "Ave");
@@ -39,13 +39,11 @@ public class CrearPaciente {
         ComboBox<String> cbTipo = new ComboBox<>();
         cbTipo.getItems().addAll("Normal", "Urgencia");
 
-
         ComboBox<String> cbTamano = new ComboBox<>();
         cbTamano.getItems().addAll("Pequeño", "Mediano", "Grande");
 
         ComboBox<String> cbActividad = new ComboBox<>();
         cbActividad.getItems().addAll("Bajo", "Medio", "Alto");
-
 
         ComboBox<String> cbEstiloVida = new ComboBox<>();
         cbEstiloVida.getItems().addAll("Indoor", "Outdoor");
@@ -53,12 +51,10 @@ public class CrearPaciente {
         ComboBox<String> cbPelaje = new ComboBox<>();
         cbPelaje.getItems().addAll("Corto", "Medio", "Largo");
 
-
         TextField txtTamanoCm = new TextField();
 
         ComboBox<String> cbComida = new ComboBox<>();
         cbComida.getItems().addAll("Semillas", "Carne");
-
 
         GridPane formulario = new GridPane();
         formulario.setHgap(10);
@@ -88,9 +84,8 @@ public class CrearPaciente {
         formulario.add(new Label("Tipo:"), 0, 7);
         formulario.add(cbTipo, 1, 7);
 
-        formulario.add(new Label("Precio:"), 0, 8);
+        formulario.add(new Label("Precio consulta:"), 0, 8);
         formulario.add(txtPrecio, 1, 8);
-
 
         GridPane datosEspecificos = new GridPane();
         datosEspecificos.setHgap(10);
@@ -100,7 +95,16 @@ public class CrearPaciente {
 
             datosEspecificos.getChildren().clear();
 
+            cbTamano.setValue(null);
+            cbActividad.setValue(null);
+            cbEstiloVida.setValue(null);
+            cbPelaje.setValue(null);
+            cbComida.setValue(null);
+            txtTamanoCm.clear();
+            txtPrecio.clear();
+
             if (cbEspecie.getValue().equals("Perro")) {
+
                 datosEspecificos.add(new Label("Tamaño:"), 0, 0);
                 datosEspecificos.add(cbTamano, 1, 0);
 
@@ -108,6 +112,7 @@ public class CrearPaciente {
                 datosEspecificos.add(cbActividad, 1, 1);
 
             } else if (cbEspecie.getValue().equals("Gato")) {
+
                 datosEspecificos.add(new Label("Estilo de vida:"), 0, 0);
                 datosEspecificos.add(cbEstiloVida, 1, 0);
 
@@ -115,6 +120,7 @@ public class CrearPaciente {
                 datosEspecificos.add(cbPelaje, 1, 1);
 
             } else if (cbEspecie.getValue().equals("Ave")) {
+
                 datosEspecificos.add(new Label("Tamaño en cm:"), 0, 0);
                 datosEspecificos.add(txtTamanoCm, 1, 0);
 
@@ -123,37 +129,100 @@ public class CrearPaciente {
             }
         });
 
+        // Calcular precio automáticamente
+
+        Runnable calcularPrecio = () -> {
+
+            String especie = cbEspecie.getValue();
+
+            if (especie == null) {
+                return;
+            }
+
+            int precio = 0;
+
+            if (especie.equals("Perro")) {
+
+                precio = 15000;
+
+                if ("Grande".equals(cbTamano.getValue())) {
+                    precio += 5000;
+                } else if ("Pequeño".equals(cbTamano.getValue())) {
+                    precio -= 3000;
+                }
+
+            } else if (especie.equals("Gato")) {
+
+                precio = 16000;
+
+                if ("Outdoor".equals(cbEstiloVida.getValue())) {
+                    precio += 4000;
+                }
+
+            } else if (especie.equals("Ave")) {
+
+                precio = 20000;
+
+                try {
+                    int cm = Integer.parseInt(txtTamanoCm.getText());
+
+                    if (cm > 40) {
+                        precio += 5000;
+                    }
+
+                } catch (NumberFormatException e) {
+                    txtPrecio.clear();
+                    return;
+                }
+            }
+
+            txtPrecio.setText(String.valueOf(precio));
+        };
+
+        cbTamano.setOnAction(event -> calcularPrecio.run());
+        cbEstiloVida.setOnAction(event -> calcularPrecio.run());
+
+        txtTamanoCm.textProperty().addListener(
+                (observable, anterior, nuevo) -> calcularPrecio.run()
+        );
+
         Label lblMensaje = new Label();
 
         Button btnGuardar = new Button("Guardar");
         Button btnVolver = new Button("Volver");
 
-        btnVolver.setOnAction(event -> {
-            HelloApplication.mostrarMenu(stage);
-        });
+        btnVolver.setOnAction(event ->
+                HelloApplication.mostrarMenu(stage)
+        );
 
         btnGuardar.setOnAction(event -> {
 
             try {
 
-                String nombre = txtNombre.getText();
+                String nombre = txtNombre.getText().trim();
                 String especie = cbEspecie.getValue();
-                String raza = txtRaza.getText();
-                int edad = Integer.parseInt(txtEdad.getText());
+                String raza = txtRaza.getText().trim();
                 String genero = cbGenero.getValue();
-                int peso = Integer.parseInt(txtPeso.getText());
-                String rut = txtRutDueno.getText();
+                String rut = txtRutDueno.getText().trim();
                 String tipo = cbTipo.getValue();
-                int precio = Integer.parseInt(txtPrecio.getText());
 
-                if (nombre.isEmpty() || especie == null || raza.isEmpty()
-                        || genero == null || rut.isEmpty() || tipo == null) {
+                if (nombre.isEmpty() || especie == null ||
+                        raza.isEmpty() || genero == null ||
+                        rut.isEmpty() || tipo == null ||
+                        txtEdad.getText().trim().isEmpty() ||
+                        txtPeso.getText().trim().isEmpty()) {
+
                     lblMensaje.setText("Completa todos los campos.");
                     return;
                 }
 
-                if (edad < 0 || edad > 40 || peso < 1 || peso > 100 || precio < 0) {
-                    lblMensaje.setText("Revisa edad, peso o precio.");
+                int edad = Integer.parseInt(txtEdad.getText().trim());
+                int peso = Integer.parseInt(txtPeso.getText().trim());
+
+                if (edad < 0 || edad > 40 ||
+                        peso < 1 || peso > 100) {
+
+                    lblMensaje.setText("Edad o peso fuera de rango.");
                     return;
                 }
 
@@ -186,75 +255,151 @@ public class CrearPaciente {
 
                 } else if (especie.equals("Ave")) {
 
-                    tamanoCm = Integer.parseInt(txtTamanoCm.getText());
+                    if (txtTamanoCm.getText().trim().isEmpty()) {
+                        lblMensaje.setText("Ingresa el tamaño del ave.");
+                        return;
+                    }
+
+                    tamanoCm = Integer.parseInt(txtTamanoCm.getText().trim());
                     comida = cbComida.getValue();
 
-                    if (tamanoCm < 5 || tamanoCm > 150 || comida == null) {
+                    if (tamanoCm < 5 || tamanoCm > 150 ||
+                            comida == null) {
+
                         lblMensaje.setText("Revisa los datos del ave.");
                         return;
                     }
                 }
 
+                calcularPrecio.run();
+
+                int precio = Integer.parseInt(txtPrecio.getText());
+
                 try (Connection con = DatabaseConnection.getConnection()) {
 
+                    // Verificar que el dueño exista
 
-                    PreparedStatement buscar = con.prepareStatement(
-                            "SELECT rut FROM duenos WHERE rut = ?"
+                    String buscarDueno =
+                            "SELECT rut FROM duenos WHERE rut = ?";
+
+                    try (PreparedStatement pst =
+                                 con.prepareStatement(buscarDueno)) {
+
+                        pst.setString(1, rut);
+
+                        try (ResultSet rs = pst.executeQuery()) {
+
+                            if (!rs.next()) {
+                                lblMensaje.setText(
+                                        "El dueño no está registrado."
+                                );
+                                return;
+                            }
+                        }
+                    }
+
+                    // Máximo 3 mascotas por dueño
+
+                    String contarDueno =
+                            "SELECT COUNT(*) FROM mascotas WHERE rut_dueno = ?";
+
+                    try (PreparedStatement pst =
+                                 con.prepareStatement(contarDueno)) {
+
+                        pst.setString(1, rut);
+
+                        try (ResultSet rs = pst.executeQuery()) {
+
+                            if (rs.next() && rs.getInt(1) >= 3) {
+
+                                lblMensaje.setText(
+                                        "El dueño ya tiene 3 mascotas registradas."
+                                );
+                                return;
+                            }
+                        }
+                    }
+
+                    // Capacidad máxima por especie sin alta médica
+
+                    int limite = especie.equals("Perro") ? 3 :
+                            especie.equals("Gato") ? 4 : 3;
+
+                    String contarEspecie =
+                            "SELECT COUNT(*) FROM mascotas " +
+                                    "WHERE especie = ? AND estado <> 'alta medica'";
+
+                    try (PreparedStatement pst =
+                                 con.prepareStatement(contarEspecie)) {
+
+                        pst.setString(1, especie);
+
+                        try (ResultSet rs = pst.executeQuery()) {
+
+                            if (rs.next() && rs.getInt(1) >= limite) {
+
+                                lblMensaje.setText(
+                                        "Se alcanzó la capacidad máxima de " +
+                                                especie + "."
+                                );
+                                return;
+                            }
+                        }
+                    }
+
+                    // Registrar mascota
+
+                    String sql = "INSERT INTO mascotas " +
+                            "(nombre, especie, raza, edad, genero, peso, tipo, " +
+                            "tamano, nivel_actividad, estilo_vida, tipo_pelaje, " +
+                            "tipo_comida, precio, rut_dueno, tamano_cm) " +
+                            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+                    try (PreparedStatement pst =
+                                 con.prepareStatement(sql)) {
+
+                        pst.setString(1, nombre);
+                        pst.setString(2, especie);
+                        pst.setString(3, raza);
+                        pst.setInt(4, edad);
+                        pst.setString(5, genero);
+                        pst.setInt(6, peso);
+                        pst.setString(7, tipo);
+                        pst.setString(8, tamano);
+                        pst.setString(9, actividad);
+                        pst.setString(10, estiloVida);
+                        pst.setString(11, pelaje);
+                        pst.setString(12, comida);
+                        pst.setInt(13, precio);
+                        pst.setString(14, rut);
+
+                        if (tamanoCm == null) {
+                            pst.setNull(15, java.sql.Types.INTEGER);
+                        } else {
+                            pst.setInt(15, tamanoCm);
+                        }
+
+                        pst.executeUpdate();
+                    }
+
+                    lblMensaje.setText(
+                            "Paciente registrado correctamente. Precio: $" + precio
                     );
-
-                    buscar.setString(1, rut);
-                    ResultSet resultado = buscar.executeQuery();
-
-                    if (!resultado.next()) {
-                        lblMensaje.setText("El dueño no está registrado.");
-                        return;
-                    }
-
-
-                    String sql = "INSERT INTO mascotas "
-                            + "(nombre, especie, raza, edad, genero, peso, tipo, "
-                            + "tamano, nivel_actividad, estilo_vida, tipo_pelaje, "
-                            + "tipo_comida, precio, rut_dueno, tamano_cm) "
-                            + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-                    PreparedStatement insertar = con.prepareStatement(sql);
-
-                    insertar.setString(1, nombre);
-                    insertar.setString(2, especie);
-                    insertar.setString(3, raza);
-                    insertar.setInt(4, edad);
-                    insertar.setString(5, genero);
-                    insertar.setInt(6, peso);
-                    insertar.setString(7, tipo);
-                    insertar.setString(8, tamano);
-                    insertar.setString(9, actividad);
-                    insertar.setString(10, estiloVida);
-                    insertar.setString(11, pelaje);
-                    insertar.setString(12, comida);
-                    insertar.setInt(13, precio);
-                    insertar.setString(14, rut);
-
-                    if (tamanoCm == null) {
-                        insertar.setNull(15, java.sql.Types.INTEGER);
-                    } else {
-                        insertar.setInt(15, tamanoCm);
-                    }
-
-                    insertar.executeUpdate();
-
-                    lblMensaje.setText("Paciente registrado correctamente.");
 
                 }
 
             } catch (NumberFormatException e) {
-                lblMensaje.setText("Edad, peso, precio y tamaño deben ser números.");
+
+                lblMensaje.setText(
+                        "Edad, peso y tamaño deben ser números válidos."
+                );
+
             } catch (SQLException e) {
+
                 lblMensaje.setText("Error al guardar: " + e.getMessage());
                 e.printStackTrace();
             }
         });
-
-
 
         VBox contenedor = new VBox(
                 10,
@@ -279,6 +424,8 @@ public class CrearPaciente {
         stage.show();
     }
 }
+
+
 
 
 
