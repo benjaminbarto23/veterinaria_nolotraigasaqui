@@ -1,6 +1,7 @@
 
 package com.example.veterinaria_nolotraigasaqui.views;
 
+import com.example.veterinaria_nolotraigasaqui.HelloApplication;
 import com.example.veterinaria_nolotraigasaqui.controller.DatabaseConnection;
 
 import javafx.collections.FXCollections;
@@ -110,7 +111,9 @@ public class VerPaciente {
         tabla.setItems(lista);
 
         Button btnVolver = new Button("Volver");
-        btnVolver.setOnAction(event -> stage.close());
+        btnVolver.setOnAction(event -> {
+            HelloApplication.mostrarMenu(stage);
+        });
 
         VBox contenedor = new VBox(15,
                 new Label("Pacientes Registrados"),

@@ -1,6 +1,7 @@
 
 package com.example.veterinaria_nolotraigasaqui.views;
 
+import com.example.veterinaria_nolotraigasaqui.HelloApplication;
 import com.example.veterinaria_nolotraigasaqui.controller.DatabaseConnection;
 
 
@@ -129,6 +130,9 @@ public class VerConsulta {
                 tabla,
                 btnVolver
         );
+        btnVolver.setOnAction(event -> {
+            HelloApplication.mostrarMenu(stage);
+        });
 
         contenedor.setPadding(new Insets(20));
 

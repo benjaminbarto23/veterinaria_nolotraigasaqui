@@ -1,6 +1,7 @@
 
 package com.example.veterinaria_nolotraigasaqui.views;
 
+import com.example.veterinaria_nolotraigasaqui.HelloApplication;
 import com.example.veterinaria_nolotraigasaqui.controller.DatabaseConnection;
 
 import javafx.geometry.Insets;
@@ -146,7 +147,9 @@ public class CrearConsulta {
             }
         });
 
-        btnVolver.setOnAction(event -> stage.close());
+        btnVolver.setOnAction(event -> {
+            HelloApplication.mostrarMenu(stage);
+        });
 
         VBox contenedor = new VBox(
                 15,

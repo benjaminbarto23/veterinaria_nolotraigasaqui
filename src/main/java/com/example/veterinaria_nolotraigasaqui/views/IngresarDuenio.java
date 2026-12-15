@@ -96,9 +96,8 @@ public class IngresarDuenio {
 
 
         btnVolver.setOnAction(event -> {
-            stage.close();
+            HelloApplication.mostrarMenu(stage);
         });
-
 
         VBox boxPrincipal = new VBox(
                 20,
