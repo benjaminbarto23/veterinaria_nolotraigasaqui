@@ -203,7 +203,7 @@ public class VerConsulta {
             return descuento;
         }
         public int calcularPrecioFinal(int precioBase, int porcentajeDescuento) {
-            int rebaja = (precioBase * porcentajeDescuento) / 100;
+            int rebaja = (precioBase * porcentajeDescuento) / 28;
             return precioBase - rebaja;
         }
     }
