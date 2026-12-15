@@ -1,10 +1,10 @@
-package com.example.veterinaria_nolotraigasaqui.DatabaseConnection;
+package com.example.veterinaria_nolotraigasaqui.controller;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/tiendavideojuegos_fx";
+    private static final String URL = "jdbc:mysql://localhost:3306/veterinaria";
     private static final String User = "root";
     private static final String PASSWORD = "informatica.26";
 

@@ -1,3 +1,4 @@
+
 module com.example.veterinaria_nolotraigasaqui {
     requires javafx.controls;
     requires javafx.fxml;
@@ -7,5 +8,13 @@ module com.example.veterinaria_nolotraigasaqui {
     requires java.sql;
 
     opens com.example.veterinaria_nolotraigasaqui to javafx.fxml;
+    opens com.example.veterinaria_nolotraigasaqui.controller to javafx.fxml;
+
+
+    opens com.example.veterinaria_nolotraigasaqui.views to javafx.base;
+
     exports com.example.veterinaria_nolotraigasaqui;
+    exports com.example.veterinaria_nolotraigasaqui.controller;
+    exports com.example.veterinaria_nolotraigasaqui.views;
+    exports com.example.veterinaria_nolotraigasaqui.model;
 }

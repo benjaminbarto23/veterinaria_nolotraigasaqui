@@ -1,4 +1,11 @@
+
 package com.example.veterinaria_nolotraigasaqui;
+
+import com.example.veterinaria_nolotraigasaqui.views.CrearPaciente;
+import com.example.veterinaria_nolotraigasaqui.views.IngresarDuenio;
+import com.example.veterinaria_nolotraigasaqui.views.VerPaciente;
+import com.example.veterinaria_nolotraigasaqui.views.CrearConsulta;
+import com.example.veterinaria_nolotraigasaqui.views.VerConsulta;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -13,63 +20,77 @@ public class HelloApplication extends Application {
 
     @Override
     public void start(Stage stage) {
-        MenuPrincipal menu = new MenuPrincipal();
-        menu.pantallaMenu(stage);
+
+        Label titulo = new Label("Veterinaria No Lo Traigas Aquí");
+
+        Button btnDuenos = new Button("Ingresar Dueño");
+        Button btnCrearPaciente = new Button("Crear Paciente");
+        Button btnVerPacientes = new Button("Ver Pacientes");
+        Button btnConsultas = new Button("Registrar Consulta");
+        Button btnVerConsultas = new Button("Ver Consultas");
+        Button btnSalir = new Button("Salir");
+
+        // Ingresar dueño
+        btnDuenos.setOnAction(event -> {
+            IngresarDuenio pantalla = new IngresarDuenio();
+            pantalla.pantallaDuenio(stage);
+        });
+
+        // Crear paciente
+        btnCrearPaciente.setOnAction(event -> {
+            CrearPaciente pantalla = new CrearPaciente();
+            pantalla.pantallaFormualario(stage);
+        });
+
+        // Ver pacientes
+        btnVerPacientes.setOnAction(event -> {
+            VerPaciente pantalla = new VerPaciente();
+            pantalla.pantallaFormualario(stage);
+        });
+
+        // Registrar consulta
+        btnConsultas.setOnAction(event -> {
+            CrearConsulta pantalla = new CrearConsulta();
+            pantalla.pantallaConsulta(stage);
+        });
+
+        // Ver consultas
+        btnVerConsultas.setOnAction(event -> {
+            VerConsulta pantalla = new VerConsulta();
+            pantalla.pantallaVerConsulta(stage);
+        });
+
+        // Salir
+        btnSalir.setOnAction(event -> stage.close());
+
+        VBox boxPrincipal = new VBox(
+                15,
+                titulo,
+                btnDuenos,
+                btnCrearPaciente,
+                btnVerPacientes,
+                btnConsultas,
+                btnVerConsultas,
+                btnSalir
+        );
+
+        boxPrincipal.setAlignment(Pos.CENTER);
+        boxPrincipal.setPadding(new Insets(30));
+
+        Scene scene = new Scene(boxPrincipal, 450, 450);
+
+        stage.setTitle("Veterinaria No Lo Traigas Aquí");
+        stage.setScene(scene);
+        stage.show();
     }
 
-    public class MenuPrincipal {
-
-        public void pantallaMenu(Stage stage) {
-
-            Label titulo = new Label("Veterinaria No Lo Traigas Aquí");
-
-            Button btnMascotas = new Button("Gestionar Mascotas");
-            Button btnDuenios = new Button("Gestionar Dueños");
-            Button btnConsultas = new Button("Registrar Consulta");
-            Button btnSalir = new Button("Salir");
-
-
-            btnMascotas.setPrefWidth(220);
-            btnDuenios.setPrefWidth(220);
-            btnConsultas.setPrefWidth(220);
-            btnSalir.setPrefWidth(220);
-
-            btnMascotas.setOnAction(event -> {
-                System.out.println("Abrir gestión de Mascotas");
-            });
-
-            btnDuenios.setOnAction(event -> {
-                System.out.println("Abrir gestión de Dueños");
-
-            });
-
-            btnConsultas.setOnAction(event -> {
-                System.out.println("Abrir el registro de Consultas");
-            });
-
-            btnSalir.setOnAction(event -> {
-                stage.close();
-            });
-
-            VBox boxPrincipal = new VBox(15,
-                    titulo,
-                    btnMascotas,
-                    btnDuenios,
-                    btnConsultas,
-                    btnSalir
-            );
-            boxPrincipal.setAlignment(Pos.CENTER);
-            boxPrincipal.setPadding(new Insets(30));
-
-            Scene scene = new Scene(boxPrincipal, 420, 380);
-
-            stage.setTitle("Veterinaria No Lo Traigas Aquí - Menú Principal");
-            stage.setScene(scene);
-            stage.show();
-        }
+    // Volver al menú principal
+    public static void mostrarMenu(Stage stage) {
+        HelloApplication aplicacion = new HelloApplication();
+        aplicacion.start(stage);
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
 }
