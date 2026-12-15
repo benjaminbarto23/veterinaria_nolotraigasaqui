@@ -63,53 +63,17 @@ public class CrearConsulta {
         formulario.add(new Label("Precio:"), 0, 6);
         formulario.add(txtPrecio, 1, 6);
 
-        formulario.add(new Label("Descuento (%):"), 0, 7);
-        formulario.add(txtDescuento, 1, 7);
 
-        formulario.add(new Label("Total descontado:"), 0, 8);
-        formulario.add(lblTotalDescuento, 1, 8);
-
-        formulario.add(new Label("Precio final:"), 0, 9);
-        formulario.add(lblPrecioFinal, 1, 9);
 
         Label lblMensaje = new Label();
 
-        // Calcular descuento y precio final automáticamente
-        Runnable calcularPrecioFinal = () -> {
-            try {
-                int precio = Integer.parseInt(txtPrecio.getText().trim());
-                int descuento = Integer.parseInt(txtDescuento.getText().trim());
 
-                if (precio < 0 || descuento < 0 || descuento > 100) {
-                    lblTotalDescuento.setText("$0");
-                    lblPrecioFinal.setText("Revisa los valores");
-                    return;
-                }
 
-                int totalDescuento = precio * descuento / 100;
-                int precioFinal = precio - totalDescuento;
-
-                lblTotalDescuento.setText("$" + totalDescuento);
-                lblPrecioFinal.setText("$" + precioFinal);
-
-            } catch (NumberFormatException e) {
-                lblTotalDescuento.setText("$0");
-                lblPrecioFinal.setText("$0");
-            }
-        };
-
-        txtPrecio.textProperty().addListener(
-                (observable, anterior, nuevo) -> calcularPrecioFinal.run()
-        );
-
-        txtDescuento.textProperty().addListener(
-                (observable, anterior, nuevo) -> calcularPrecioFinal.run()
-        );
 
         Button btnGuardar = new Button("Guardar consulta");
         Button btnVolver = new Button("Volver");
 
-        // Cargar mascotas registradas
+
         try (Connection con = DatabaseConnection.getConnection()) {
 
             String sql = "SELECT id, nombre FROM mascotas";

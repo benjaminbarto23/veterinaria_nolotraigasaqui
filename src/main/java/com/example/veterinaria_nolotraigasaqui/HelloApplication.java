@@ -32,43 +32,43 @@ public class HelloApplication extends Application {
         Button btnVerConsultas = new Button("Ver Consultas");
         Button btnSalir = new Button("Salir");
 
-        // Ingresar dueño
+
         btnDuenos.setOnAction(event -> {
             IngresarDuenio pantalla = new IngresarDuenio();
             pantalla.pantallaDuenio(stage);
         });
 
-        // Ver dueños
+
         btnVerDuenos.setOnAction(event -> {
             VerDuenio pantalla = new VerDuenio();
             pantalla.pantallaDuenios(stage);
         });
 
-        // Crear paciente
+
         btnCrearPaciente.setOnAction(event -> {
             CrearPaciente pantalla = new CrearPaciente();
             pantalla.pantallaFormualario(stage);
         });
 
-        // Ver pacientes
+
         btnVerPacientes.setOnAction(event -> {
             VerPaciente pantalla = new VerPaciente();
             pantalla.pantallaFormualario(stage);
         });
 
-        // Registrar consulta
+
         btnConsultas.setOnAction(event -> {
             CrearConsulta pantalla = new CrearConsulta();
             pantalla.pantallaConsulta(stage);
         });
 
-        // Ver consultas
+
         btnVerConsultas.setOnAction(event -> {
             VerConsulta pantalla = new VerConsulta();
             pantalla.pantallaVerConsulta(stage);
         });
 
-        // Salir
+
         btnSalir.setOnAction(event -> stage.close());
 
         VBox boxPrincipal = new VBox(

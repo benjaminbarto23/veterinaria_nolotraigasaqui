@@ -30,95 +30,65 @@ public class VerConsulta {
 
         TableView<ConsultaTabla> tabla = new TableView<>();
 
-        // ID consulta
         TableColumn<ConsultaTabla, Integer> colId =
                 new TableColumn<>("ID Consulta");
         colId.setCellValueFactory(
                 new PropertyValueFactory<>("id"));
 
-        // Mascota
         TableColumn<ConsultaTabla, String> colMascota =
                 new TableColumn<>("Mascota");
         colMascota.setCellValueFactory(
                 new PropertyValueFactory<>("nombreMascota"));
 
-        // Especie
         TableColumn<ConsultaTabla, String> colEspecie =
                 new TableColumn<>("Especie");
         colEspecie.setCellValueFactory(
                 new PropertyValueFactory<>("especie"));
 
-        // Dueño
         TableColumn<ConsultaTabla, String> colDuenio =
                 new TableColumn<>("Nombre del dueño");
         colDuenio.setCellValueFactory(
                 new PropertyValueFactory<>("nombreDuenio"));
 
-        // RUT
         TableColumn<ConsultaTabla, String> colRut =
                 new TableColumn<>("RUT dueño");
         colRut.setCellValueFactory(
                 new PropertyValueFactory<>("rutDuenio"));
 
-        // Teléfono
         TableColumn<ConsultaTabla, String> colTelefono =
                 new TableColumn<>("Teléfono dueño");
         colTelefono.setCellValueFactory(
                 new PropertyValueFactory<>("telefonoDuenio"));
 
-        // Fecha
         TableColumn<ConsultaTabla, Date> colFecha =
                 new TableColumn<>("Fecha");
         colFecha.setCellValueFactory(
                 new PropertyValueFactory<>("fecha"));
 
-        // Motivo
         TableColumn<ConsultaTabla, String> colMotivo =
                 new TableColumn<>("Motivo");
         colMotivo.setCellValueFactory(
                 new PropertyValueFactory<>("motivo"));
 
-        // Diagnóstico
         TableColumn<ConsultaTabla, String> colDiagnostico =
                 new TableColumn<>("Diagnóstico");
         colDiagnostico.setCellValueFactory(
                 new PropertyValueFactory<>("diagnostico"));
 
-        // Tratamiento
         TableColumn<ConsultaTabla, String> colTratamiento =
                 new TableColumn<>("Tratamiento");
         colTratamiento.setCellValueFactory(
                 new PropertyValueFactory<>("tratamiento"));
 
-        // Veterinario
         TableColumn<ConsultaTabla, String> colVeterinario =
                 new TableColumn<>("Veterinario");
         colVeterinario.setCellValueFactory(
                 new PropertyValueFactory<>("veterinario"));
 
-        // Precio original
         TableColumn<ConsultaTabla, Integer> colPrecio =
-                new TableColumn<>("Precio original");
+                new TableColumn<>("Precio");
         colPrecio.setCellValueFactory(
                 new PropertyValueFactory<>("precio"));
-
-        // Descuento
-        TableColumn<ConsultaTabla, Integer> colDescuento =
-                new TableColumn<>("Descuento (%)");
-        colDescuento.setCellValueFactory(
-                new PropertyValueFactory<>("descuento"));
-
-        // Total descontado
-        TableColumn<ConsultaTabla, Integer> colTotalDescuento =
-                new TableColumn<>("Total descontado");
-        colTotalDescuento.setCellValueFactory(
-                new PropertyValueFactory<>("totalDescuento"));
-
-        // Precio final
-        TableColumn<ConsultaTabla, Integer> colPrecioFinal =
-                new TableColumn<>("Precio final");
-        colPrecioFinal.setCellValueFactory(
-                new PropertyValueFactory<>("precioFinal"));
 
         tabla.getColumns().addAll(
                 colId,
@@ -132,10 +102,7 @@ public class VerConsulta {
                 colDiagnostico,
                 colTratamiento,
                 colVeterinario,
-                colPrecio,
-                colDescuento,
-                colTotalDescuento,
-                colPrecioFinal
+                colPrecio
         );
 
         // Ancho de columnas
@@ -151,16 +118,13 @@ public class VerConsulta {
         colTratamiento.setPrefWidth(150);
         colVeterinario.setPrefWidth(130);
         colPrecio.setPrefWidth(110);
-        colDescuento.setPrefWidth(110);
-        colTotalDescuento.setPrefWidth(130);
-        colPrecioFinal.setPrefWidth(110);
 
         Label lblMensaje = new Label();
 
-        // Consulta SQL con relación entre consultas, mascotas y dueños
+        // Consulta SQL sin descuento
         String sql = "SELECT c.id, c.fecha, c.motivo, " +
                 "c.diagnostico, c.tratamiento, c.veterinario, " +
-                "c.precio, c.descuento, " +
+                "c.precio, " +
                 "m.nombre AS nombre_mascota, " +
                 "m.especie AS especie, " +
                 "d.nombre_completo AS nombre_duenio, " +
@@ -177,9 +141,6 @@ public class VerConsulta {
 
             while (rs.next()) {
 
-                int precio = rs.getInt("precio");
-                int descuento = rs.getInt("descuento");
-
                 ConsultaTabla consulta = new ConsultaTabla(
                         rs.getInt("id"),
                         rs.getString("nombre_mascota"),
@@ -192,8 +153,7 @@ public class VerConsulta {
                         rs.getString("diagnostico"),
                         rs.getString("tratamiento"),
                         rs.getString("veterinario"),
-                        precio,
-                        descuento
+                        rs.getInt("precio")
                 );
 
                 lista.add(consulta);
@@ -206,7 +166,8 @@ public class VerConsulta {
             }
 
         } catch (SQLException e) {
-            lblMensaje.setText("Error al cargar consultas: " + e.getMessage());
+            lblMensaje.setText(
+                    "Error al cargar consultas: " + e.getMessage());
             e.printStackTrace();
         }
 
@@ -219,7 +180,8 @@ public class VerConsulta {
                     tabla.getSelectionModel().getSelectedItem();
 
             if (seleccionada == null) {
-                lblMensaje.setText("Selecciona una consulta para eliminar.");
+                lblMensaje.setText(
+                        "Selecciona una consulta para eliminar.");
                 return;
             }
 
@@ -227,7 +189,8 @@ public class VerConsulta {
                     "DELETE FROM consultas WHERE id = ?";
 
             try (Connection con = DatabaseConnection.getConnection();
-                 PreparedStatement pst = con.prepareStatement(sqlEliminar)) {
+                 PreparedStatement pst =
+                         con.prepareStatement(sqlEliminar)) {
 
                 pst.setInt(1, seleccionada.getId());
 
@@ -235,11 +198,13 @@ public class VerConsulta {
 
                 if (filas > 0) {
                     lista.remove(seleccionada);
-                    lblMensaje.setText("Consulta eliminada correctamente.");
+                    lblMensaje.setText(
+                            "Consulta eliminada correctamente.");
                 }
 
             } catch (SQLException e) {
-                lblMensaje.setText("Error al eliminar: " + e.getMessage());
+                lblMensaje.setText(
+                        "Error al eliminar: " + e.getMessage());
                 e.printStackTrace();
             }
         });
@@ -284,9 +249,6 @@ public class VerConsulta {
         private String tratamiento;
         private String veterinario;
         private int precio;
-        private int descuento;
-        private int totalDescuento;
-        private int precioFinal;
 
         public ConsultaTabla(
                 int id,
@@ -300,8 +262,7 @@ public class VerConsulta {
                 String diagnostico,
                 String tratamiento,
                 String veterinario,
-                int precio,
-                int descuento) {
+                int precio) {
 
             this.id = id;
             this.nombreMascota = nombreMascota;
@@ -315,10 +276,6 @@ public class VerConsulta {
             this.tratamiento = tratamiento;
             this.veterinario = veterinario;
             this.precio = precio;
-            this.descuento = descuento;
-
-            this.totalDescuento = (precio * descuento) / 100;
-            this.precioFinal = precio - totalDescuento;
         }
 
         public int getId() {
@@ -368,20 +325,10 @@ public class VerConsulta {
         public int getPrecio() {
             return precio;
         }
-
-        public int getDescuento() {
-            return descuento;
-        }
-
-        public int getTotalDescuento() {
-            return totalDescuento;
-        }
-
-        public int getPrecioFinal() {
-            return precioFinal;
-        }
     }
 }
+
+
 
 
 
