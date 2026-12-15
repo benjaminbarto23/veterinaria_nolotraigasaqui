@@ -45,7 +45,7 @@ public class HelloApplication extends Application {
             });
 
             btnConsultas.setOnAction(event -> {
-                System.out.println("Abrir registro de Consultas");
+                System.out.println("Abrir el registro de Consultas");
             });
 
             btnSalir.setOnAction(event -> {
