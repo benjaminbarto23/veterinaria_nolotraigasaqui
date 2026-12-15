@@ -33,5 +33,12 @@ public final class Gato extends Mascotas {
     public void setTipodepelaje(String tipodepelaje) {
         this.tipodepelaje = tipodepelaje;
     }
-
+    @Override
+    public int calcularPrecio() {
+        int precio = 16000;
+        if (this.estilo_vida.equalsIgnoreCase("outdoor")) {
+            precio += 4000;
+        }
+        return precio;
+    }
 }

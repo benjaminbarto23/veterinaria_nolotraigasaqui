@@ -33,5 +33,12 @@ public final class Pajaro extends Mascotas {
     public void setTipodecomida(String tipodecomida) {
         this.tipodecomida = tipodecomida;
     }
-
+    @Override
+    public int calcularPrecio() {
+        int precio = 20000;
+        if (this.tamano_cm > 40) {
+            precio += 5000;
+        }
+        return precio;
+    }
 }

@@ -33,5 +33,14 @@ public final class Perro extends Mascotas {
     public void setNiveldeactividad(String niveldeactividad) {
         this.niveldeactividad = niveldeactividad;
     }
-
+    @Override
+    public int calcularPrecio() {
+        int precio = 15000;
+        if (this.tamano.equalsIgnoreCase("Grande")) {
+            precio += 5000;
+        } else if (this.tamano.equalsIgnoreCase("Pequeño")) {
+            precio -= 3000;
+        }
+        return precio;
+    }
 }
