@@ -22,7 +22,6 @@ public class HelloApplication extends Application {
         public void pantallaMenu(Stage stage) {
 
             Label titulo = new Label("Veterinaria No Lo Traigas Aquí");
-            titulo.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
 
             Button btnMascotas = new Button("Gestionar Mascotas");
             Button btnDuenios = new Button("Gestionar Dueños");
