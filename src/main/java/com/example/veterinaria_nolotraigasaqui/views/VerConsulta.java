@@ -72,6 +72,11 @@ public class VerConsulta {
                 new TableColumn<>("Precio");
         colPrecio.setCellValueFactory(
                 new PropertyValueFactory<>("precio"));
+        TableColumn<ConsultaTabla, Integer> colDescuento =
+                new TableColumn<>("Descuento (%)");
+        colDescuento.setCellValueFactory(
+                new PropertyValueFactory<>("descuento"));
+
 
         tabla.getColumns().addAll(
                 colId,
@@ -81,7 +86,8 @@ public class VerConsulta {
                 colDiagnostico,
                 colTratamiento,
                 colVeterinario,
-                colPrecio
+                colPrecio,
+                colDescuento
         );
 
 
@@ -101,7 +107,8 @@ public class VerConsulta {
                         rs.getString("diagnostico"),
                         rs.getString("tratamiento"),
                         rs.getString("veterinario"),
-                        rs.getInt("precio")
+                        rs.getInt("precio"),
+                        rs.getInt("descuento")
                 );
 
                 lista.add(consulta);
@@ -143,20 +150,21 @@ public class VerConsulta {
         private String tratamiento;
         private String veterinario;
         private int precio;
+        private int descuento;
 
-        public ConsultaTabla(int id, int idMascota, Date fecha,
-                             String motivo, String diagnostico,
-                             String tratamiento, String veterinario,
-                             int precio) {
-
+        public ConsultaTabla(int id, int descuento, int precio, String veterinario, String tratamiento, String motivo, String diagnostico, Date fecha, int idMascota) {
             this.id = id;
-            this.idMascota = idMascota;
-            this.fecha = fecha;
+            this.descuento = descuento;
+            this.precio = precio;
+            this.veterinario = veterinario;
+            this.tratamiento = tratamiento;
             this.motivo = motivo;
             this.diagnostico = diagnostico;
-            this.tratamiento = tratamiento;
-            this.veterinario = veterinario;
-            this.precio = precio;
+            this.fecha = fecha;
+            this.idMascota = idMascota;
+        }
+
+        public ConsultaTabla(int id, int idMascota, Date fecha, String motivo, String diagnostico, String tratamiento, String veterinario, int precio, int descuento) {
         }
 
         public int getId() {
@@ -189,6 +197,14 @@ public class VerConsulta {
 
         public int getPrecio() {
             return precio;
+        }
+
+        public int getDescuento() {
+            return descuento;
+        }
+        public int calcularPrecioFinal(int precioBase, int porcentajeDescuento) {
+            int rebaja = (precioBase * porcentajeDescuento) / 100;
+            return precioBase - rebaja;
         }
     }
 }

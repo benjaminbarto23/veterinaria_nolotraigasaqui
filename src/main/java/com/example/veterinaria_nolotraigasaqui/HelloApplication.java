@@ -36,7 +36,6 @@ public class HelloApplication extends Application {
             pantalla.pantallaDuenio(stage);
         });
 
-
         btnCrearPaciente.setOnAction(event -> {
             CrearPaciente pantalla = new CrearPaciente();
             pantalla.pantallaFormualario(stage);
